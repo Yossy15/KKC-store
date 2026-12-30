@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Thai } from "next/font/google";
 import Link from "next/link";
+import { logoutAction } from "@/app/actions/auth";
+import { getCurrentUser } from "@/lib/auth/session";
 import "./globals.css";
 
 const notoSansThai = Noto_Sans_Thai({
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
   description: "ร้านเสื้อผ้า KKC — เสื้อ กางเกง กระโปรง",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const user = await getCurrentUser();
   return (
     <html lang="th" className={`${notoSansThai.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
@@ -26,6 +29,36 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/" className="text-mute hover:text-ink">
                 สินค้าทั้งหมด
               </Link>
+              {user ? (
+                <>
+                  <Link href="/account/orders" className="text-mute hover:text-ink">
+                    คำสั่งซื้อของฉัน
+                  </Link>
+                  {user.role === "admin" && (
+                    <Link href="/admin" className="text-mute hover:text-ink">
+                      แอดมิน
+                    </Link>
+                  )}
+                  <span className="text-mute">{user.name}</span>
+                  <form action={logoutAction}>
+                    <button type="submit" className="text-mute hover:text-ink">
+                      ออกจากระบบ
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <>
+                  <Link href="/login" className="text-mute hover:text-ink">
+                    เข้าสู่ระบบ
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="rounded-lg bg-ink px-3 py-1.5 text-cream"
+                  >
+                    สมัครสมาชิก
+                  </Link>
+                </>
+              )}
             </nav>
           </div>
         </header>

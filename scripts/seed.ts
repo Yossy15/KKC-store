@@ -1,4 +1,8 @@
+import bcrypt from "bcryptjs";
 import { db } from "../lib/db";
+
+const ADMIN_EMAIL = "admin@kkc.local";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 const categories = [
   { slug: "shirts", name_th: "เสื้อ" },
@@ -89,4 +93,16 @@ const seed = db.transaction(() => {
 });
 
 seed();
+
+const adminExists = db.prepare("SELECT id FROM users WHERE email = ?").get(ADMIN_EMAIL);
+if (!adminExists && ADMIN_PASSWORD) {
+  const now = new Date().toISOString();
+  db.prepare(
+    "INSERT INTO users (email, password_hash, name, role, created_at, updated_at) VALUES (?, ?, ?, 'admin', ?, ?)",
+  ).run(ADMIN_EMAIL, bcrypt.hashSync(ADMIN_PASSWORD, 10), "KKC Admin", now, now);
+  console.log(`Created admin user: ${ADMIN_EMAIL}`);
+} else if (!adminExists) {
+  console.log("ADMIN_PASSWORD not set — skipped admin user creation.");
+}
+
 console.log(`Seeded ${categories.length} categories, ${products.length} products.`);
