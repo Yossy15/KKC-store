@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #faf7f2;
+  --color-ink: #1c1917;
+  --color-clay: #9a3412;
+  --color-clay-dark: #7c2d12;
+  --color-sand: #e7e0d5;
+  --color-mute: #78716c;
+}
+
+:root {
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
