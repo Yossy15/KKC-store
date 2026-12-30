@@ -16,7 +16,14 @@ const CART_SELECT = `
 `;
 
 export function listCart(userId: number): CartLine[] {
-  return db.prepare(CART_SELECT).all(userId) as CartLine[];
+  const rows = db.prepare(CART_SELECT).all(userId) as (Product & {
+    product_id: number;
+    quantity: number;
+  })[];
+  return rows.map((r) => {
+    const { product_id, quantity, ...product } = r;
+    return { product_id, quantity, product };
+  });
 }
 
 export function cartQuantity(userId: number, productId: number): number {
