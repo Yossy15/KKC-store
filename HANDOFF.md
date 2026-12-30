@@ -73,6 +73,14 @@ Local admin: `admin@kkc.local` / `Admin1234!` (อยู่ใน local db เ�
 - [ ] ภาษาไทยใน heading ใช้ Noto Sans Thai ไม่ใช่ Gabarito — ถ้า user อยากได้ไทยที่เข้ากับ theme ต้องหา Thai display face ใหม่
 - [ ] Cart page มีข้อความเก่า? — เช็ค `CartView.tsx` ล่าสุด (เพิ่งเพิ่มปุ่มไป checkout)
 
+## คำแนะนำที่ยังไม่ได้ทำ (pending decision)
+
+- **`data/` ไม่ควรอยู่ใน repo** — `data/kkc.db*` ถูก commit ไปแล้ว (public repo) มี password hash + session tokens ใน git history; ยังเคยทำให้ dev server อ่าน db คนละ inode กับ script จน session หาย (แก้ด้วยการ restart) — **ยังไม่ได้แก้** ถ้า user สั่ง:
+  1. `git rm --cached data/` + เพิ่ม `data/` ใน `.gitignore` แล้ว commit
+  2. session/password hash ที่ leak แล้วอยู่ใน history ถาวร — จะลบต้อง rewrite history (force push) หรือยอมรับว่าเป็น test data
+  3. หลัง untrack แล้ว `npm run db:seed` ใหม่บนเครื่องจริงเพื่อสร้าง admin
+- Local db ปัจจุบันมี test data จาก E2E: user `e2e@test.com`/`Test1234!`, order `KKC-20261230-697D4E` (status `paid`) — `git status` มี `data/kkc.db*` modified ค้างอยู่ตั้งใจไม่ commit
+
 ## งานที่เหลือ / Roadmap (ถ้า user ขอ)
 
 เรียงตามความน่าจะเป็น:
