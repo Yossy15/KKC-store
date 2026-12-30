@@ -70,7 +70,7 @@ export default async function OrderSuccessPage({
 
       <div className="mt-8 flex gap-4">
         <Link
-          href="/account/orders"
+          href={`/account/orders/${order.order_number}`}
           className="rounded-lg bg-ink px-5 py-2.5 text-cream"
         >
           ดูคำสั่งซื้อ

@@ -148,5 +148,20 @@ export function getOrderWithItems(orderNumber: string, userId: number) {
   const items = db
     .prepare("SELECT * FROM order_items WHERE order_id = ?")
     .all(order.id) as OrderItem[];
-  return { order, items };
+  const history = db
+    .prepare("SELECT * FROM order_status_history WHERE order_id = ? ORDER BY id")
+    .all(order.id) as {
+    id: number;
+    from_status: string | null;
+    to_status: string;
+    note: string | null;
+    created_at: string;
+  }[];
+  return { order, items, history };
+}
+
+export function listOrdersForUser(userId: number): Order[] {
+  return db
+    .prepare("SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC")
+    .all(userId) as Order[];
 }
