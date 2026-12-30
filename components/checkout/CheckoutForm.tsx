@@ -8,7 +8,7 @@ import type { CartLineView } from "@/components/cart/CartView";
 const initial: CheckoutFormState = {};
 
 const inputClass =
-  "rounded-lg border border-sand bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay";
+  "rounded-control border border-card-ink/20 bg-card px-3 py-2.5 text-card-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-card-ink";
 
 export function CheckoutForm({ lines, total }: { lines: CartLineView[]; total: number }) {
   const [state, formAction, pending] = useActionState(placeOrderAction, initial);
@@ -19,8 +19,8 @@ export function CheckoutForm({ lines, total }: { lines: CartLineView[]; total: n
       <input type="hidden" name="idempotencyKey" value={idemKey} />
 
       <section>
-        <h2 className="mb-4 text-lg font-semibold">สรุปสินค้า</h2>
-        <ul className="flex flex-col gap-2 rounded-xl border border-sand bg-white p-4">
+        <h2 className="mb-4 font-display text-2xl font-bold">สรุปสินค้า</h2>
+        <ul className="flex flex-col gap-2 rounded-card bg-card p-5 text-card-ink">
           {lines.map((l) => (
             <li key={l.productId} className="flex justify-between text-sm">
               <span>
@@ -30,14 +30,14 @@ export function CheckoutForm({ lines, total }: { lines: CartLineView[]; total: n
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex justify-between text-lg font-bold">
+        <div className="num mt-3 flex justify-between font-display text-2xl font-bold">
           <span>รวมทั้งสิ้น</span>
           <span>{formatBaht(total)}</span>
         </div>
       </section>
 
       <section>
-        <h2 className="mb-4 text-lg font-semibold">ที่อยู่จัดส่ง</h2>
+        <h2 className="mb-4 font-display text-2xl font-bold">ที่อยู่จัดส่ง</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1 text-sm sm:col-span-2">
             ชื่อผู้รับ
@@ -71,9 +71,9 @@ export function CheckoutForm({ lines, total }: { lines: CartLineView[]; total: n
       </section>
 
       <section>
-        <h2 className="mb-4 text-lg font-semibold">การชำระเงิน</h2>
-        <p className="mb-3 text-sm text-mute">
-          ชำระผ่านการโอนเงิน / พร้อมเพย์ — ระบบจะแสดงรายละเอียดบัญชีหลังยืนยันคำสั่งซื้อ
+        <h2 className="mb-4 font-display text-2xl font-bold">การชำระเงิน</h2>
+        <p className="mb-3 text-sm text-muted">
+          ชำระผ่านการโอนเงิน / พร้อมเพย์ ระบบจะแสดงรายละเอียดบัญชีหลังยืนยันคำสั่งซื้อ
         </p>
         <label className="flex flex-col gap-1 text-sm">
           เลขที่อ้างอิงการโอน (ถ้ามี)
@@ -81,12 +81,14 @@ export function CheckoutForm({ lines, total }: { lines: CartLineView[]; total: n
         </label>
       </section>
 
-      {state.error && <p className="text-sm text-clay">{state.error}</p>}
+      {state.error && (
+        <p className="rounded-card bg-card p-3 text-sm text-error">{state.error}</p>
+      )}
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-clay px-6 py-3 font-medium text-white disabled:opacity-50"
+        className="rounded-full bg-accent py-4 font-display text-lg font-bold text-accent-ink transition-colors duration-150 hover:bg-accent-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {pending ? "กำลังสั่งซื้อ..." : "ยืนยันคำสั่งซื้อ"}
       </button>

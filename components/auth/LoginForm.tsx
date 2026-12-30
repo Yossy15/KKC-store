@@ -18,7 +18,7 @@ export function LoginForm({ next }: { next?: string }) {
           type="email"
           required
           autoComplete="email"
-          className="rounded-lg border border-sand bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
+          className="rounded-control border border-card-ink/20 bg-card px-3 py-2.5 text-card-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-card-ink"
         />
       </label>
       <label className="flex flex-col gap-1 text-sm">
@@ -28,20 +28,22 @@ export function LoginForm({ next }: { next?: string }) {
           type="password"
           required
           autoComplete="current-password"
-          className="rounded-lg border border-sand bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
+          className="rounded-control border border-card-ink/20 bg-card px-3 py-2.5 text-card-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-card-ink"
         />
       </label>
-      {state.error && <p className="text-sm text-clay">{state.error}</p>}
+      {state.error && (
+        <p className="rounded-card bg-card p-3 text-sm text-error">{state.error}</p>
+      )}
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-ink px-4 py-2 text-cream disabled:opacity-50"
+        className="rounded-full bg-accent py-3 font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {pending ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}
       </button>
-      <p className="text-sm text-mute">
+      <p className="text-sm text-muted">
         ยังไม่มีบัญชี?{" "}
-        <Link href="/register" className="text-clay underline">
+        <Link href="/register" className="font-semibold text-ink underline">
           สมัครสมาชิก
         </Link>
       </p>

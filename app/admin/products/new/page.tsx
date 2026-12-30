@@ -6,7 +6,7 @@ export default async function NewProductPage() {
   await connection();
   return (
     <div>
-      <h2 className="mb-6 text-xl font-semibold">เพิ่มสินค้า</h2>
+      <h2 className="mb-6 font-display text-2xl font-bold">เพิ่มสินค้า</h2>
       <ProductForm categories={listCategories()} />
     </div>
   );

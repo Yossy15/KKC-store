@@ -1,0 +1,23 @@
+[
+ {
+  "date": "2026-12-30",
+  "name": "KKC storefront redesign",
+  "theme": "squeeze",
+  "shape": "Catalogue",
+  "job": "buy",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "library photos, stand-in slots",
+  "signature": "product grid as tiles on drenched green",
+  "sections": [
+   "hero-stage",
+   "category-tiles",
+   "product-grid",
+   "facts-band"
+  ],
+  "photos": [],
+  "notes": "Thai storefront; Gabarito/Manrope Latin + Noto Sans Thai fallback; no puppeteer so render tier and screenshot reviews unavailable, finish review in-thread",
+  "mode": "build"
+ }
+]

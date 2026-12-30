@@ -11,10 +11,10 @@ export default async function EditProductPage({ params }: PageProps<"/admin/prod
   if (!product) notFound();
   return (
     <div>
-      <h2 className="mb-6 text-xl font-semibold">แก้ไข: {product.name_th}</h2>
+      <h2 className="mb-6 font-display text-2xl font-bold">แก้ไข: {product.name_th}</h2>
       <ProductForm categories={listCategories()} product={product} />
-      <div className="mt-10 border-t border-sand pt-6">
-        <h3 className="mb-2 font-semibold text-clay">เขตอันตราย</h3>
+      <div className="mt-10 border-t border-ink/10 pt-6">
+        <h3 className="mb-2 font-semibold text-error">เขตอันตราย</h3>
         <DeleteProductButton productId={product.id} name={product.name_th} />
       </div>
     </div>

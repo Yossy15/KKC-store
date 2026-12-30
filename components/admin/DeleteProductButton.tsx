@@ -14,7 +14,7 @@ export function DeleteProductButton({ productId, name }: { productId: number; na
           startTransition(() => deleteProductAction(productId));
         }
       }}
-      className="rounded-lg border border-clay px-4 py-2 text-sm text-clay disabled:opacity-50"
+      className="rounded-full border border-error px-4 py-2 text-sm font-semibold text-error disabled:opacity-50"
     >
       {pending ? "กำลังลบ..." : "ลบสินค้า"}
     </button>

@@ -8,24 +8,22 @@ export function CategoryNav({
   categories: Category[];
   activeSlug?: string;
 }) {
-  const base = "rounded-full px-4 py-1.5 text-sm transition-colors";
+  const base =
+    "rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150";
+  const state = (active: boolean) =>
+    active
+      ? "bg-accent text-accent-ink"
+      : "bg-paper-3 text-ink hover:bg-paper-2";
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
-      <Link
-        href="/"
-        className={`${base} ${
-          !activeSlug ? "bg-ink text-cream" : "bg-sand/60 text-ink hover:bg-sand"
-        }`}
-      >
+    <div className="flex flex-wrap gap-2">
+      <Link href="/" className={`${base} ${state(!activeSlug)}`}>
         ทั้งหมด
       </Link>
       {categories.map((c) => (
         <Link
           key={c.slug}
           href={`/?category=${c.slug}`}
-          className={`${base} ${
-            activeSlug === c.slug ? "bg-ink text-cream" : "bg-sand/60 text-ink hover:bg-sand"
-          }`}
+          className={`${base} ${state(activeSlug === c.slug)}`}
         >
           {c.name_th}
         </Link>

@@ -17,7 +17,7 @@ export function RegisterForm() {
           type="text"
           required
           autoComplete="name"
-          className="rounded-lg border border-sand bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
+          className="rounded-control border border-card-ink/20 bg-card px-3 py-2.5 text-card-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-card-ink"
         />
       </label>
       <label className="flex flex-col gap-1 text-sm">
@@ -27,7 +27,7 @@ export function RegisterForm() {
           type="email"
           required
           autoComplete="email"
-          className="rounded-lg border border-sand bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
+          className="rounded-control border border-card-ink/20 bg-card px-3 py-2.5 text-card-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-card-ink"
         />
       </label>
       <label className="flex flex-col gap-1 text-sm">
@@ -36,7 +36,7 @@ export function RegisterForm() {
           name="phone"
           type="tel"
           autoComplete="tel"
-          className="rounded-lg border border-sand bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
+          className="rounded-control border border-card-ink/20 bg-card px-3 py-2.5 text-card-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-card-ink"
         />
       </label>
       <label className="flex flex-col gap-1 text-sm">
@@ -47,20 +47,22 @@ export function RegisterForm() {
           required
           minLength={8}
           autoComplete="new-password"
-          className="rounded-lg border border-sand bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
+          className="rounded-control border border-card-ink/20 bg-card px-3 py-2.5 text-card-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-card-ink"
         />
       </label>
-      {state.error && <p className="text-sm text-clay">{state.error}</p>}
+      {state.error && (
+        <p className="rounded-card bg-card p-3 text-sm text-error">{state.error}</p>
+      )}
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-ink px-4 py-2 text-cream disabled:opacity-50"
+        className="rounded-full bg-accent py-3 font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {pending ? "กำลังสมัคร..." : "สมัครสมาชิก"}
       </button>
-      <p className="text-sm text-mute">
+      <p className="text-sm text-muted">
         มีบัญชีอยู่แล้ว?{" "}
-        <Link href="/login" className="text-clay underline">
+        <Link href="/login" className="font-semibold text-ink underline">
           เข้าสู่ระบบ
         </Link>
       </p>

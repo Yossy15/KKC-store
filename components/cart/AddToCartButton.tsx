@@ -34,7 +34,7 @@ export function AddToCartButton({
       type="button"
       onClick={onClick}
       disabled={soldOut}
-      className="rounded-lg bg-clay px-6 py-3 font-medium text-white disabled:cursor-not-allowed disabled:bg-mute"
+      className="rounded-full bg-accent px-8 py-3 font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-2 disabled:cursor-not-allowed disabled:bg-paper-3 disabled:text-muted"
     >
       {soldOut ? "สินค้าหมด" : added ? "เพิ่มลงตะกร้าแล้ว" : "เพิ่มลงตะกร้า"}
     </button>

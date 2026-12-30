@@ -12,7 +12,7 @@ import type { Product } from "@/lib/repositories/product";
 
 const initial: AdminFormState = {};
 const inputClass =
-  "rounded-lg border border-sand bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay";
+  "rounded-control border border-card-ink/20 bg-card px-3 py-2.5 text-card-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-card-ink";
 
 type ProductFormProps = {
   categories: Category[];
@@ -89,16 +89,21 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           เปิดขาย
         </label>
       )}
-      {state.error && <p className="text-sm text-clay">{state.error}</p>}
+      {state.error && (
+        <p className="rounded-card bg-card p-3 text-sm text-error">{state.error}</p>
+      )}
       <div className="flex gap-3">
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-ink px-5 py-2.5 text-cream disabled:opacity-50"
+          className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-2 disabled:opacity-50"
         >
           {pending ? "กำลังบันทึก..." : "บันทึก"}
         </button>
-        <Link href="/admin/products" className="rounded-lg border border-sand px-5 py-2.5">
+        <Link
+          href="/admin/products"
+          className="rounded-full border border-card-ink/20 px-6 py-2.5 text-sm"
+        >
           ยกเลิก
         </Link>
       </div>

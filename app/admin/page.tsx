@@ -19,10 +19,10 @@ export default async function AdminDashboard() {
         <Link
           key={c.label}
           href={c.href}
-          className="rounded-xl border border-sand bg-white p-5 hover:border-mute"
+          className="rounded-card bg-card p-5 text-card-ink transition-transform duration-150 hover:-translate-y-0.5"
         >
-          <p className="text-sm text-mute">{c.label}</p>
-          <p className="mt-2 text-2xl font-bold">{c.value}</p>
+          <p className="text-sm text-card-ink/60">{c.label}</p>
+          <p className="num mt-2 font-display text-2xl font-bold">{c.value}</p>
         </Link>
       ))}
     </div>

@@ -100,12 +100,15 @@ export function CartView({
     }
   }
 
-  if (loading) return <p className="py-16 text-center text-mute">กำลังโหลดตะกร้า...</p>;
+  if (loading) return <p className="py-16 text-center text-muted">กำลังโหลดตะกร้า…</p>;
   if (lines.length === 0) {
     return (
       <div className="py-16 text-center">
-        <p className="text-mute">ตะกร้าของคุณว่างอยู่</p>
-        <Link href="/" className="mt-4 inline-block text-clay underline">
+        <p className="text-muted">ตะกร้าของคุณว่างอยู่</p>
+        <Link
+          href="/"
+          className="mt-4 inline-block rounded-full bg-accent px-6 py-3 font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-2"
+        >
           ไปเลือกซื้อสินค้า
         </Link>
       </div>
@@ -123,62 +126,65 @@ export function CartView({
         {lines.map((l) => (
           <li
             key={l.productId}
-            className="flex items-center gap-4 rounded-xl border border-sand bg-white p-4"
+            className="flex items-center gap-4 rounded-card bg-card p-4 text-card-ink"
           >
-            <div className="flex h-20 w-16 shrink-0 items-center justify-center rounded-lg bg-sand/60 text-lg text-mute">
+            <div className="flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden bg-paper-2 text-sm text-ink/50">
               {l.imagePath ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={l.imagePath} alt={l.name} className="h-full w-full rounded-lg object-cover" />
+                <img src={l.imagePath} alt={l.name} className="h-full w-full object-cover" />
               ) : (
                 l.categoryName
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <Link href={`/products/${l.slug}`} className="font-medium hover:underline">
+              <Link href={`/products/${l.slug}`} className="font-semibold hover:underline">
                 {l.name}
               </Link>
-              <p className="text-sm text-mute">{formatBaht(l.price)}</p>
+              <p className="num text-sm text-card-ink/60">{formatBaht(l.price)}</p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => changeQty(l.productId, l.quantity - 1)}
-                className="h-8 w-8 rounded-lg border border-sand"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-card-ink/20 transition-colors duration-150 hover:bg-card-ink/5"
                 aria-label="ลดจำนวน"
               >
                 −
               </button>
-              <span className="w-8 text-center">{l.quantity}</span>
+              <span className="num w-8 text-center">{l.quantity}</span>
               <button
                 type="button"
                 onClick={() => changeQty(l.productId, Math.min(l.quantity + 1, l.stock))}
                 disabled={l.quantity >= l.stock}
-                className="h-8 w-8 rounded-lg border border-sand disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-card-ink/20 transition-colors duration-150 hover:bg-card-ink/5 disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label="เพิ่มจำนวน"
               >
                 +
               </button>
             </div>
-            <span className="w-24 text-right font-semibold">
+            <span className="num w-24 text-right font-display font-bold">
               {formatBaht(l.price * l.quantity)}
             </span>
             <button
               type="button"
               onClick={() => remove(l.productId)}
-              className="text-sm text-mute hover:text-clay"
+              className="text-sm text-card-ink/60 hover:text-card-ink"
             >
               ลบ
             </button>
           </li>
         ))}
       </ul>
-      <div className="flex items-center justify-between rounded-xl bg-ink p-5 text-cream">
-        <span>รวมทั้งสิ้น</span>
-        <span className="text-xl font-bold">{formatBaht(total)}</span>
+      <div className="flex items-center justify-between rounded-card bg-paper-3 p-5">
+        <span className="font-semibold">รวมทั้งสิ้น</span>
+        <span className="num font-display text-2xl font-bold">{formatBaht(total)}</span>
       </div>
-      <p className="text-center text-sm text-mute">
-        ระบบชำระเงินจะเปิดให้บริการในเร็วๆ นี้
-      </p>
+      <Link
+        href="/checkout"
+        className="rounded-full bg-accent py-4 text-center font-display text-lg font-bold text-accent-ink transition-colors duration-150 hover:bg-accent-2"
+      >
+        ไปชำระเงิน
+      </Link>
     </div>
   );
 }

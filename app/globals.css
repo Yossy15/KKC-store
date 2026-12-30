@@ -1,26 +1,17 @@
+/* Hallmark · shape: Catalogue (buy) · genre: playful · theme: Squeeze (deal 2/3, seed kkc-online-clothing-store-56c5·2da56e95·2026-12-30·r0) · job: buy · draw: manual pick (images unreadable) · hero: Stage · nav: edge-aligned · footer: mast · imagery: library photographs, stand-in slots · signature: product grid as tiles on drenched green
+ * hero: Stage · nav: edge-aligned · footer: mast · imagery: library photos · signature: the range set as tiles with real prices
+ * axes: mid/geometric-sans/warm · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a clothing catalog could be any shop; the Thai-product nouns and the price-in-Gabarito figures carry it */
 @import "tailwindcss";
-
-@theme {
-  --font-sans: var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
-  --color-cream: #faf7f2;
-  --color-ink: #1c1917;
-  --color-clay: #9a3412;
-  --color-clay-dark: #7c2d12;
-  --color-sand: #e7e0d5;
-  --color-mute: #78716c;
-}
-
-:root {
-  --background: var(--color-cream);
-  --foreground: var(--color-ink);
-}
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 html,
 body {
   overflow-x: clip;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 45%, transparent);
+  color: var(--color-card-ink);
 }

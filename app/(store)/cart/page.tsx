@@ -23,8 +23,10 @@ export default async function CartPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="mb-8 text-2xl font-bold">ตะกร้าสินค้า</h1>
+    <div className="container max-w-3xl py-14">
+      <h1 className="mb-8 font-display text-4xl font-extrabold tracking-tight">
+        ตะกร้าสินค้า
+      </h1>
       <CartView
         mode={user ? "server" : "guest"}
         initialLines={initialLines}

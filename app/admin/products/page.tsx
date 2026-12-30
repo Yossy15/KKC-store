@@ -9,18 +9,18 @@ export default async function AdminProductsPage() {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-xl font-semibold">สินค้า ({products.length})</h2>
+        <h2 className="font-display text-2xl font-bold">สินค้า ({products.length})</h2>
         <Link
           href="/admin/products/new"
-          className="rounded-lg bg-ink px-4 py-2 text-sm text-cream"
+          className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-2"
         >
           เพิ่มสินค้า
         </Link>
       </div>
-      <div className="overflow-x-auto rounded-xl border border-sand bg-white">
+      <div className="overflow-x-auto rounded-card bg-card text-card-ink">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-sand text-left text-mute">
+            <tr className="border-b border-card-ink/10 text-left text-card-ink/60">
               <th className="px-4 py-3">ชื่อ</th>
               <th className="px-4 py-3">หมวด</th>
               <th className="px-4 py-3">ราคา</th>
@@ -31,14 +31,14 @@ export default async function AdminProductsPage() {
           </thead>
           <tbody>
             {products.map((p) => (
-              <tr key={p.id} className="border-b border-sand last:border-0">
-                <td className="px-4 py-3">{p.name_th}</td>
+              <tr key={p.id} className="border-b border-card-ink/10 last:border-0">
+                <td className="px-4 py-3 font-medium">{p.name_th}</td>
                 <td className="px-4 py-3">{p.category_name_th}</td>
-                <td className="px-4 py-3">{formatBaht(p.price_baht)}</td>
+                <td className="num px-4 py-3">{formatBaht(p.price_baht)}</td>
                 <td className="px-4 py-3">{p.stock_quantity}</td>
                 <td className="px-4 py-3">{p.is_active ? "เปิดขาย" : "ปิดขาย"}</td>
                 <td className="px-4 py-3">
-                  <Link href={`/admin/products/${p.id}`} className="text-clay underline">
+                  <Link href={`/admin/products/${p.id}`} className="font-semibold text-card-ink underline">
                     แก้ไข
                   </Link>
                 </td>

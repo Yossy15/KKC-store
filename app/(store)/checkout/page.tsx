@@ -25,8 +25,10 @@ export default async function CheckoutPage() {
   const total = lines.reduce((s, l) => s + l.product.price_baht * l.quantity, 0);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="mb-8 text-2xl font-bold">ชำระเงินและจัดส่ง</h1>
+    <div className="container max-w-2xl py-14">
+      <h1 className="mb-8 font-display text-4xl font-extrabold tracking-tight">
+        ชำระเงินและจัดส่ง
+      </h1>
       <CheckoutForm lines={view} total={total} />
     </div>
   );
