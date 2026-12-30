@@ -1,13 +1,16 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getProductBySlug } from "@/lib/repositories/product";
+import { getCurrentUser } from "@/lib/auth/session";
 import { formatBaht } from "@/lib/money";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
   await connection();
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) notFound();
+  const user = await getCurrentUser();
 
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2">
@@ -27,6 +30,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           {product.stock_quantity > 0 ? `มีสินค้า ${product.stock_quantity} ชิ้น` : "สินค้าหมด"}
         </p>
         <p className="leading-relaxed">{product.description_th}</p>
+        <div className="pt-4">
+          <AddToCartButton
+            productId={product.id}
+            stock={product.stock_quantity}
+            isLoggedIn={!!user}
+          />
+        </div>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import { Noto_Sans_Thai } from "next/font/google";
 import Link from "next/link";
 import { logoutAction } from "@/app/actions/auth";
 import { getCurrentUser } from "@/lib/auth/session";
+import { CartSync } from "@/components/cart/CartSync";
 import "./globals.css";
 
 const notoSansThai = Noto_Sans_Thai({
@@ -28,6 +29,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <nav className="flex items-center gap-6 text-sm">
               <Link href="/" className="text-mute hover:text-ink">
                 สินค้าทั้งหมด
+              </Link>
+              <Link href="/cart" className="text-mute hover:text-ink">
+                ตะกร้า
               </Link>
               {user ? (
                 <>
@@ -63,6 +67,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="flex-1">{children}</main>
+        <CartSync isLoggedIn={!!user} />
         <footer className="border-t border-sand py-8 text-center text-sm text-mute">
           KKC — ร้านเสื้อผ้า
         </footer>
