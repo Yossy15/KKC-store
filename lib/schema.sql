@@ -72,6 +72,7 @@ CREATE TABLE IF NOT EXISTS orders (
   shipping_province TEXT,
   shipping_postal_code TEXT,
   payment_note TEXT,
+  idempotency_key TEXT UNIQUE,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
