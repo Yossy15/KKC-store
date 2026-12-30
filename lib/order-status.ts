@@ -17,7 +17,8 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 /** Allowed status transitions, enforced server-side. */
 export const ALLOWED_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
-  pending: ["paid", "cancelled"],
+  // pending → paid only via payment review (reviewPayment), never manual transition.
+  pending: ["cancelled"],
   paid: ["shipped", "cancelled"],
   shipped: ["delivered"],
   delivered: [],
